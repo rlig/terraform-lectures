@@ -1,0 +1,28 @@
+# Global Settings
+environment: "dev"
+location: "West Europe"
+resource_group_name: "rg-student-01" # Your RG
+student_prefix: "student01"
+
+# Complex List of Subnets (We will loop over this)
+subnets:
+  - name: "frontend"
+    cidr: "10.0.1.0/24"
+    allow_internet: true
+  - name: "backend"
+    cidr: "10.0.2.0/24"
+    allow_internet: false
+  - name: "database"
+    cidr: "10.0.3.0/24"
+    allow_internet: false
+
+# Map of VMs to create (Complex Object)
+virtual_machines:
+  web01:
+    size: "Standard_DC4"
+    subnet: "frontend"
+    os: "Linux"
+  db01:
+    size: "Standard_DC4"
+    subnet: "database"
+    os: "Linux"
